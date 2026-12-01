@@ -157,6 +157,7 @@ bail:
 	for (int i = 0; i < nSounds; i++)
 	{
 		Mix_FreeChunk(sounds[i].snd);
+		Mix_FreeMusic(sounds[i].mus);
 	}
 	Mix_CloseAudio();
 	free(sounds);

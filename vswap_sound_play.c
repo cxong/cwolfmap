@@ -98,17 +98,31 @@ int main(int argc, char *argv[])
 		{
 			goto bail;
 		}
-		SDL_AudioCVT cvt;
-		SDL_BuildAudioCVT(
-			&cvt, AUDIO_U8, 1, CWGetAudioSampleRate(&map), AUDIO_FMT,
-			AUDIO_CHANNELS, SAMPLE_RATE);
-		cvt.len = (int)len;
-		cvt.buf = (Uint8 *)SDL_malloc(cvt.len * cvt.len_mult);
-		memcpy(cvt.buf, data, len);
-		SDL_ConvertAudio(&cvt);
+
 		Sound *sound = &sounds[nSounds - 1];
 		sprintf(sound->name, "SND%05d", i);
-		sound->snd = Mix_QuickLoad_RAW(cvt.buf, cvt.len_cvt);
+		switch (map.type)
+		{
+		case CWMAPTYPE_STO: {
+			printf("Loaded sound %d (%d len)\n", i, (int)len);
+			SDL_RWops *rwops = SDL_RWFromMem(data, (int)len);
+			sound->snd = Mix_LoadWAV_RW(rwops, 1);
+		}
+		break;
+		default: {
+			printf("Loaded VSWAP sound %d (%d len)\n", i, (int)len);
+			SDL_AudioCVT cvt;
+			SDL_BuildAudioCVT(
+				&cvt, AUDIO_U8, 1, CWGetAudioSampleRate(&map), AUDIO_FMT,
+				AUDIO_CHANNELS, SAMPLE_RATE);
+			cvt.len = (int)len;
+			cvt.buf = (Uint8 *)SDL_malloc(cvt.len * cvt.len_mult);
+			memcpy(cvt.buf, data, len);
+			SDL_ConvertAudio(&cvt);
+			sound->snd = Mix_QuickLoad_RAW(cvt.buf, cvt.len_cvt);
+		}
+		break;
+		}
 	}
 
 	for (int i = 0; i < nSounds; i++)
@@ -127,7 +141,7 @@ int main(int argc, char *argv[])
 		{
 			continue;
 		}
-		Mix_PlayChannel(-1, sounds[cmd].snd, 0);
+		Mix_PlayChannel(0, sounds[cmd].snd, 0);
 	}
 
 bail:

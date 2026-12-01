@@ -29,6 +29,22 @@ void CWAudioWolf2LoadAudioT(CWAudio *audio)
 	audio->startMusic = 0;
 }
 
+typedef struct
+{
+	bool (*readFilenameFunc)(const char *, void *);
+	int (*recvDataFunc)(char *, const int, void *);	// Return 1 to skip on first read
+	void *data;
+} WEMCallbackData;
+static int Wolf2GetAudio(const char *path, WEMCallbackData *callbackData);
+
+void CWAudioWolf2VswapLoad(CWVSwap *vswap, const char *path)
+{
+	// Pre-load all the sounds from the path
+	// const int err = Wolf2GetAudio(path, )
+	(void)path;
+	vswap->nSounds = LASTSOUND;
+}
+
 static const musicnames songs[] = {
 	//
 	// Episode One
@@ -117,13 +133,6 @@ int CWAudioWolf2LoadAudio(CWAudio *audio, const char *path)
 	return 0;
 }
 
-typedef struct
-{
-	const char *target;
-	char **data;
-	size_t *len;
-} WEMCallbackData;
-
 static void FreeLumps(FileLump *lumps, const int numLumps)
 {
 	if (lumps)
@@ -145,6 +154,26 @@ static const char *WEM_MUSIC[] = {
 	"NAZI_RAP.wem", "ZEROHOUR.wem", "TWELFTH.wem",	"ROSTER.wem",
 	"URAHERO.wem",	"VICMARCH.wem", "PACMAN.wem"};
 
+typedef struct
+{
+	const char *target;
+	char **data;
+	size_t *len;
+} WEMMusicCallbackData;
+
+static bool ReadMusicFilename(const char *filename, void *data)
+{
+	WEMMusicCallbackData *mData = data;
+	return strcmp(filename, mData->target) == 0;
+}
+static int RecvMusicData(char* musicData, const int len, void* data)
+{
+	WEMMusicCallbackData *mData = data;
+	*mData->data = musicData;
+	*mData->len = len;
+	return 1;
+}
+
 int CWAudioWolf2GetMusic(
 	CWAudio *audio, const int idx, char **data, size_t *len)
 {
@@ -152,20 +181,35 @@ int CWAudioWolf2GetMusic(
 	{
 		return 1;
 	}
+	WEMMusicCallbackData mData;
+	mData.target = WEM_MUSIC[idx];
+	mData.data = data;
+	mData.len = len;
+	WEMCallbackData wData;
+	wData.readFilenameFunc = ReadMusicFilename;
+	wData.recvDataFunc = RecvMusicData;
+	wData.data = &mData;
+
+	const int err = Wolf2GetAudio(audio->path, &wData);
+	if (err < 1)
+	{
+		return err;
+	}
+	return 0;
+}
+
+static int Wolf2GetAudio(const char *path, WEMCallbackData *callbackData)
+{
 	int err = 0;
 	char pathBuf[PATH_MAX];
 	FileLump *lumps = NULL;
 	int numLumps;
-	WEMCallbackData wData;
-	wData.target = WEM_MUSIC[idx];
-	wData.data = data;
-	wData.len = len;
 
 	// 1. Read soundbanks via idcl
 	// sound/soundbanks/pc/sound.pack contains sb_wolfstone.bnk
 	snprintf(
 		pathBuf, sizeof(pathBuf), "%s/base/sound/soundbanks/pc/sound.pack",
-		audio->path);
+		path);
 	if (LoadWolf2Lumps(pathBuf, &lumps, &numLumps) != 0)
 	{
 		fprintf(stderr, "Error loading lumps %s\n", pathBuf);
@@ -178,7 +222,7 @@ int CWAudioWolf2GetMusic(
 		if (strcmp(lump->name, "sb_wolfstone.bnk") == 0)
 		{
 			int found = WWiseLoadSoundbank(
-				lump->data, lump->size, wemCallback, &wData);
+				lump->data, lump->size, wemCallback, callbackData);
 			if (found < 0)
 			{
 				fprintf(stderr, "Failed to read soundbank %s\n", pathBuf);
@@ -203,15 +247,15 @@ int CWAudioWolf2GetMusic(
 		{
 			snprintf(
 				pathBuf, sizeof(pathBuf),
-				"%s/base/sound/soundbanks/pc/english(us).pack", audio->path);
+				"%s/base/sound/soundbanks/pc/english(us).pack", path);
 		}
 		else
 		{
 
 			snprintf(
 				pathBuf, sizeof(pathBuf),
-				"%s/base/sound/soundbanks/pc/patch_%d_english(us).pack",
-				audio->path, i);
+				"%s/base/sound/soundbanks/pc/patch_%d_english(us).pack", path,
+				i);
 		}
 		if (LoadWolf2Lumps(pathBuf, &lumps, &numLumps) != 0)
 		{
@@ -223,11 +267,15 @@ int CWAudioWolf2GetMusic(
 			if (strcmp(lump->name, "sb_vo_wolfstone.bnk") == 0)
 			{
 				int found = WWiseLoadSoundbank(
-					lump->data, lump->size, wemCallback, &wData);
+					lump->data, lump->size, wemCallback, callbackData);
 				if (found < 0)
 				{
 					fprintf(stderr, "Failed to read soundbank %s\n", pathBuf);
 					err = -1;
+					goto bail;
+				}
+				if (found == 1)
+				{
 					goto bail;
 				}
 			}
@@ -249,7 +297,7 @@ static int wemCallback(const WWiseSound *ws, void *data)
 	// 3. Convert wem to ogg using ww2ogg
 	int err = 0;
 	WEMCallbackData *wData = data;
-	if (strcmp(ws->filename, wData->target) == 0)
+	if (wData->readFilenameFunc(ws->filename, wData->data))
 	{
 		Wwise_RIFF_Vorbis decoder;
 		err = Wwise_RIFF_Vorbis_init(
@@ -311,14 +359,12 @@ static int wemCallback(const WWiseSound *ws, void *data)
 		short *converted = malloc(converted_len);
 		for (int i = 0; i < sample_count; i++)
 		{
-			converted[i * 2] = converted[i * 2+1] = samples[i];
+			converted[i * 2] = converted[i * 2 + 1] = samples[i];
 		}
 		free(samples);
 
-		// TODO: SFX?
-		*wData->len = converted_len;
-		*wData->data = (char *)converted;
-		err = 1; // found
+		err =
+			wData->recvDataFunc((char *)converted, converted_len, wData->data);
 	}
 
 bail:

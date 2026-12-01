@@ -230,6 +230,7 @@ int CWLoad(CWolfMap *map, const char *path, const int spearMission)
 		CWAudioWolf2LoadAudioT(&map->audio);
 	}
 
+	// Special music
 	switch (map->type)
 	{
 	case CWMAPTYPE_N3D:
@@ -264,7 +265,17 @@ int CWLoad(CWolfMap *map, const char *path, const int spearMission)
 		break;
 	}
 
-	_TRY_LOAD(vswap, "VSWAP", CWVSwapLoad, &map->vswap, vswap.data, fsize);
+	// VSWAP
+	switch (map->type)
+	{
+	case CWMAPTYPE_STO:
+		// Wolfstone stores sound effects as OGG
+		CWAudioWolf2VswapLoad(&map->vswap, path);
+		break;
+	default:
+		_TRY_LOAD(vswap, "VSWAP", CWVSwapLoad, &map->vswap, vswap.data, fsize);
+		break;
+	}
 
 bail:
 	ResourceFree(&mapHead);
