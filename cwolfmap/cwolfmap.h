@@ -1,4 +1,5 @@
 #pragma once
+#include <SDL_audio.h>
 #include <stdbool.h>
 
 #include "audio.h"
@@ -65,6 +66,8 @@ const char *CWGetDescription(CWolfMap *map, const int spearMission);
 void CWN3DLoadQuizzes(CWolfMap *map, const char *languageBuf);
 
 int CWGetAudioSampleRate(const CWolfMap *map);
+Uint8 CWGetAudioChannels(const CWolfMap *map);
+SDL_AudioFormat CWGetAudioFmt(const CWolfMap *map);
 
 typedef enum
 {

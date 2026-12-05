@@ -105,7 +105,16 @@ int main(int argc, char *argv[])
 		{
 		case CWMAPTYPE_STO: {
 			printf("Loaded sound %d (%d len)\n", i, (int)len);
-			sound->snd = Mix_QuickLoad_RAW((Uint8 *)data, (Uint32)len);
+			SDL_AudioCVT cvt;
+			SDL_BuildAudioCVT(
+				&cvt, CWGetAudioFmt(&map), CWGetAudioChannels(&map),
+				CWGetAudioSampleRate(&map), AUDIO_FMT,
+				AUDIO_CHANNELS, SAMPLE_RATE);
+			cvt.len = (int)len;
+			cvt.buf = (Uint8 *)SDL_malloc(cvt.len * cvt.len_mult);
+			memcpy(cvt.buf, data, len);
+			SDL_ConvertAudio(&cvt);
+			sound->snd = Mix_QuickLoad_RAW(cvt.buf, cvt.len_cvt);
 		}
 		break;
 		default: {

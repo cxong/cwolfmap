@@ -649,8 +649,32 @@ int CWGetAudioSampleRate(const CWolfMap *map)
 	{
 	case CWMAPTYPE_N3D:
 		return 11025;
+	case CWMAPTYPE_STO:
+		return 44100;
 	default:
 		return 7042;
+	}
+}
+
+Uint8 CWGetAudioChannels(const CWolfMap *map)
+{
+	switch (map->type)
+	{
+	case CWMAPTYPE_STO:
+		return 2;
+	default:
+		return 1;
+	}
+}
+
+SDL_AudioFormat CWGetAudioFmt(const CWolfMap *map)
+{
+	switch (map->type)
+	{
+	case CWMAPTYPE_STO:
+		return AUDIO_S16SYS;
+	default:
+		return AUDIO_U8;
 	}
 }
 
