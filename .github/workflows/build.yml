@@ -26,8 +26,7 @@ jobs:
       if: matrix.os == 'ubuntu-latest'
       run: |
         sudo apt-get update
-        sudo apt install gcc-10 g++-10
-        sudo apt install libsdl2-dev libsdl2-mixer-dev gcc-10 g++-10
+        sudo apt install libsdl2-dev libsdl2-mixer-dev
 
     - name: Install packages (macOS)
       if: matrix.os == 'macos-latest'

@@ -1,4 +1,4 @@
-#pragma once 
+#pragma once
 #include <stdint.h>
 #include <string.h>
 // Sounds are unsigned 8-bit mono PCM
@@ -26,6 +26,7 @@ typedef struct
 	char *data;
 	size_t dataLen;
 	CWVSwapSound *sounds;
+	char **raws;
 	int nSounds;
 } CWVSwap;
 

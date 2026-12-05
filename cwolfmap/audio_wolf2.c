@@ -21,6 +21,104 @@
 #define PATH_MAX 4096
 #endif
 
+static const char *WEM_MUSIC[] = {
+	"CORNER.wem",	"DUNGEON.wem",	"GETTHEM.wem",	"HEADACHE.wem",
+	"HITLWLTZ.wem", "POW.wem",		"SALUTE.wem",	"SEARCHN.wem",
+	"SUSPENSE.wem", "VICTORS.wem",	"WONDERIN.wem", "FUNKYOU.wem",
+	"ENDLEVEL.wem", "GOINGAFT.wem", "PREGNANT.wem", "ULTIMATE.wem",
+	"NAZI_RAP.wem", "ZEROHOUR.wem", "TWELFTH.wem",	"ROSTER.wem",
+	"URAHERO.wem",	"VICMARCH.wem", "PACMAN.wem"};
+
+static const char *WEM_SFX[] = {
+	"DSHITWAL.wem", // HITWALLSND
+	"DSSELECT.wem", // SELECTWPNSND
+	"DSSELECT.wem", // SELECTITEMSND TODO: same?
+	"DSHARTBT.wem", // HEARTBEATSND
+	"DSMVGUN2.wem", // MOVEGUN2SND
+	"DSMVGUN1.wem", // MOVEGUN1SND
+	"DSNOWAY.wem",	// NOWAYSND
+	"DSNAZIHT.wem", // NAZIHITPLAYERSND
+	"DSSCBATK.wem", // SCHABBSTHROWSND
+	"DSPLDETH.wem", // PLAYERDEATHSND,	  // 9
+	"DSDOGDTH.wem", // DOGDEATHSND,	  // 10
+	"",				// TODO: ATKGATLINGSND,	  // 11
+	"DSGETKEY.wem", // GETKEYSND,		  // 12
+	"DSNOITEM.wem", // NOITEMSND,		  // 13
+	"DSWALK1.wem",	// WALK1SND,		  // 14
+	"DSWALK2.wem",	// WALK2SND,		  // 15
+	"",				// TODO: TAKEDAMAGESND,	  // 16
+	"DSGMOVER.wem", // GAMEOVERSND,	  // 17
+	"DSDROPN.wem",	// OPENDOORSND,	  // 18
+	"DSDRCLS.wem",	// CLOSEDOORSND,	  // 19
+	"DSNOTIN.wem",	// DONOTHINGSND,	  // 20
+	"",				// TODO: HALTSND,		  // 21
+	"DSGDDTH2.wem", // DEATHSCREAM2SND,  // 22
+	"DSKNFSWG.wem", // ATKKNIFESND,	  // 23
+	"DSPISTOL.wem", // ATKPISTOLSND,	  // 24
+	"DSGDDTH3.wem", // DEATHSCREAM3SND,  // 25
+	"DSMGUN.wem",	// ATKMACHINEGUNSND, // 26
+	"",				// TODO: HITENEMYSND,	  // 27
+	"DSSHTDOR.wem", // SHOOTDOORSND,	  // 28
+	"DSGDDTH1.wem", // DEATHSCREAM1SND,  // 29
+	"DSMGUNUP.wem", // GETMACHINESND,	  // 30
+	"DSAMMOUP.wem", // GETAMMOSND,		  // 31
+	"",				// TODO: SHOOTSND,		  // 32
+	"DSFOODUP.wem", // HEALTH1SND,		  // 33
+	"DSMEDIUP.wem", // HEALTH2SND,		  // 34
+	"DSBONUS1.wem", // BONUS1SND,		  // 35
+	"DSBONUS2.wem", // BONUS2SND,		  // 36
+	"DSBONUS3.wem", // BONUS3SND,		  // 37
+	"",				// TODO: GETGATLINGSND,	  // 38
+	"DSESCPRS.wem", // ESCPRESSEDSND,	  // 39
+	"DSSWITCH.wem", // LEVELDONESND,	  // 40
+	"",				// TODO: DOGBARKSND,		  // 41
+	"DSENDBN1.wem", // ENDBONUS1SND,	  // 42
+	"DSENDBN2.wem", // ENDBONUS2SND,	  // 43
+	"DSBNS1UP.wem", // BONUS1UPSND,	  // 44
+	"DSBONUS4.wem", // BONUS4SND,		  // 45
+	"DSPSHWAL.wem", // PUSHWALLSND,	  // 46
+	"DSNOBNS.wem",	// NOBONUSSND,		  // 47
+	"DSPRC100.wem", // PERCENT100SND,	  // 48
+	"",				// TODO: BOSSACTIVESND,	  // 49
+	"",				// TODO: MUTTISND,		  // 50
+	"",				// TODO: SCHUTZADSND,	  // 51
+	"",				// TODO: AHHHGSND,		  // 52
+	"",				// TODO: DIESND,			  // 53
+	"",				// TODO: EVASND,			  // 54
+	"",				// TODO: GUTENTAGSND,	  // 55
+	"",				// TODO: LEBENSND,		  // 56
+	"",				// TODO: SCHEISTSND,		  // 57
+	"DSGRDFIR.wem", // NAZIFIRESND,	  // 58
+	"DSBOSSFR.wem", // BOSSFIRESND,	  // 59
+	"DSSSFIRE.wem", // SSFIRESND,		  // 60
+	"DSSLURPE.wem", // SLURPIESND,		  // 61
+	"",				// TODO: TOT_HUNDSND,	  // 62
+	"",				// TODO: MEINGOTTSND,	  // 63
+	"",				// TODO: SCHABBSHASND,	  // 64
+	"",				// TODO: HITLERHASND,	  // 65
+	"",				// TODO: SPIONSND,		  // 66
+	"",				// TODO: NEINSOVASSND,	  // 67
+	"DSDOGATK.wem", // DOGATTACKSND,	  // 68
+	"",				// TODO: FLAMETHROWERSND,  // 69
+	"DSMCHSTP.wem", // MECHSTEPSND,	  // 70
+	"DSGOOB.wem",	// GOOBSSND,		  // 71
+	"DSYEAH.wem",	// YEAHSND,		  // 72
+	"DSGDDTH4.wem", // DEATHSCREAM4SND, // 73
+	"DSGDDTH5.wem", // DEATHSCREAM5SND, // 74
+	"DSGDDTH6.wem", // DEATHSCREAM6SND, // 75
+	"DSGDDTH7.wem", // DEATHSCREAM7SND, // 76
+	"DSGDDTH8.wem", // DEATHSCREAM8SND, // 77
+	"",				// TODO: DEATHSCREAM9SND, // 78
+	"",				// TODO: DONNERSND,		 // 79
+	"",				// TODO: EINESND,		 // 80
+	"",				// TODO: ERLAUBENSND,	 // 81
+	"",				// TODO: KEINSND,		 // 82
+	"",				// TODO: MEINSND,		 // 83
+	"",				// TODO: ROSESND,		 // 84
+	"DSRLAUNC.wem", // MISSILEFIRESND,	 // 85
+	"",				// TODO: MISSILEHITSND,	 // 86
+};
+
 void CWAudioWolf2LoadAudioT(CWAudio *audio)
 {
 	audio->nSound = 0;
@@ -32,17 +130,79 @@ void CWAudioWolf2LoadAudioT(CWAudio *audio)
 typedef struct
 {
 	bool (*readFilenameFunc)(const char *, void *);
-	int (*recvDataFunc)(char *, const int, void *);	// Return 1 to skip on first read
+	int (*recvDataFunc)(
+		char *, const int, void *); // Return 1 to skip on first read
 	void *data;
 } WEMCallbackData;
 static int Wolf2GetAudio(const char *path, WEMCallbackData *callbackData);
 
+typedef struct
+{
+	int idx;
+	char *datas[LASTSOUND];
+	int lens[LASTSOUND];
+} WEMSFXCallbackData;
+
+static bool ReadSFXFilename(const char *filename, void *data)
+{
+	// SFX all start with "DS"
+	if (strncmp(filename, "DS", 2) != 0)
+	{
+		return false;
+	}
+	WEMSFXCallbackData *sData = data;
+	sData->idx = -1;
+	for (int i = 0; i < LASTSOUND; i++)
+	{
+		if (strcmp(WEM_SFX[i], filename) == 0)
+		{
+			sData->idx = i;
+			break;
+		}
+	}
+	if (sData->idx == -1)
+	{
+		// Unknown sound
+		printf("SFX unknown %s\n", filename);
+		return false;
+	}
+	// Sometimes SFX repeats
+	if (sData->lens[sData->idx] > 0)
+	{
+		return false;
+	}
+	return true;
+}
+static int RecvSFXData(char *sfxData, const int len, void *data)
+{
+	WEMSFXCallbackData *sData = data;
+	sData->datas[sData->idx] = sfxData;
+	sData->lens[sData->idx] = len;
+	return 0;
+}
+
 void CWAudioWolf2VswapLoad(CWVSwap *vswap, const char *path)
 {
 	// Pre-load all the sounds from the path
-	// const int err = Wolf2GetAudio(path, )
-	(void)path;
+	WEMSFXCallbackData sData;
+	memset(&sData, 0, sizeof sData);
+	WEMCallbackData wData;
+	wData.readFilenameFunc = ReadSFXFilename;
+	wData.recvDataFunc = RecvSFXData;
+	wData.data = &sData;
+
+	Wolf2GetAudio(path, &wData);
 	vswap->nSounds = LASTSOUND;
+	vswap->sounds = calloc(vswap->nSounds, sizeof(CWVSwapSound));
+	vswap->raws = calloc(vswap->nSounds, sizeof(char *));
+	for (int i = 0; i < vswap->nSounds; i++)
+	{
+		vswap->sounds[i].len = sData.lens[i];
+		if (sData.lens[i] > 0)
+		{
+			vswap->raws[i] = sData.datas[i];
+		}
+	}
 }
 
 static const musicnames songs[] = {
@@ -146,14 +306,6 @@ static void FreeLumps(FileLump *lumps, const int numLumps)
 	free(lumps);
 }
 
-static const char *WEM_MUSIC[] = {
-	"CORNER.wem",	"DUNGEON.wem",	"GETTHEM.wem",	"HEADACHE.wem",
-	"HITLWLTZ.wem", "POW.wem",		"SALUTE.wem",	"SEARCHN.wem",
-	"SUSPENSE.wem", "VICTORS.wem",	"WONDERIN.wem", "FUNKYOU.wem",
-	"ENDLEVEL.wem", "GOINGAFT.wem", "PREGNANT.wem", "ULTIMATE.wem",
-	"NAZI_RAP.wem", "ZEROHOUR.wem", "TWELFTH.wem",	"ROSTER.wem",
-	"URAHERO.wem",	"VICMARCH.wem", "PACMAN.wem"};
-
 typedef struct
 {
 	const char *target;
@@ -166,7 +318,7 @@ static bool ReadMusicFilename(const char *filename, void *data)
 	WEMMusicCallbackData *mData = data;
 	return strcmp(filename, mData->target) == 0;
 }
-static int RecvMusicData(char* musicData, const int len, void* data)
+static int RecvMusicData(char *musicData, const int len, void *data)
 {
 	WEMMusicCallbackData *mData = data;
 	*mData->data = musicData;

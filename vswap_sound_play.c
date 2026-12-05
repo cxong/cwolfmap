@@ -105,8 +105,7 @@ int main(int argc, char *argv[])
 		{
 		case CWMAPTYPE_STO: {
 			printf("Loaded sound %d (%d len)\n", i, (int)len);
-			SDL_RWops *rwops = SDL_RWFromMem(data, (int)len);
-			sound->snd = Mix_LoadWAV_RW(rwops, 1);
+			sound->snd = Mix_QuickLoad_RAW((Uint8 *)data, (Uint32)len);
 		}
 		break;
 		default: {
