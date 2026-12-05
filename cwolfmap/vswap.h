@@ -27,6 +27,7 @@ typedef struct
 	size_t dataLen;
 	CWVSwapSound *sounds;
 	char **raws;
+	size_t *lens;
 	int nSounds;
 } CWVSwap;
 

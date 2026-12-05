@@ -195,9 +195,10 @@ void CWAudioWolf2VswapLoad(CWVSwap *vswap, const char *path)
 	vswap->nSounds = LASTSOUND;
 	vswap->sounds = calloc(vswap->nSounds, sizeof(CWVSwapSound));
 	vswap->raws = calloc(vswap->nSounds, sizeof(char *));
+	vswap->lens = calloc(vswap->nSounds, sizeof(size_t));
 	for (int i = 0; i < vswap->nSounds; i++)
 	{
-		vswap->sounds[i].len = sData.lens[i];
+		vswap->lens[i] = sData.lens[i];
 		if (sData.lens[i] > 0)
 		{
 			vswap->raws[i] = sData.datas[i];

@@ -68,6 +68,7 @@ void CWVSwapFree(CWVSwap *vswap)
 		}
 	}
 	free(vswap->raws);
+	free(vswap->lens);
 	vswap->nSounds = 0;
 	memset(vswap, 0, sizeof *vswap);
 }
@@ -79,7 +80,7 @@ int CWVSwapGetNumSounds(const CWVSwap *vswap)
 int CWVSwapGetSound(
 	const CWVSwap *vswap, const int i, const char **data, size_t *len)
 {
-	*len = vswap->sounds[i].len;
+	*len = vswap->lens[i];
 	if (vswap->raws)
 	{
 		*data = vswap->raws[i];
