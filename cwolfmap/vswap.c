@@ -80,14 +80,15 @@ int CWVSwapGetNumSounds(const CWVSwap *vswap)
 int CWVSwapGetSound(
 	const CWVSwap *vswap, const int i, const char **data, size_t *len)
 {
-	*len = vswap->lens[i];
 	if (vswap->raws)
 	{
 		*data = vswap->raws[i];
+		*len = vswap->lens[i];
 	}
 	else
 	{
 		*data = &vswap->data[vswap->sounds[i].off];
+		*len = vswap->sounds[i].len;
 	}
 	return 0;
 }

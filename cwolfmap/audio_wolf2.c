@@ -30,93 +30,93 @@ static const char *WEM_MUSIC[] = {
 	"URAHERO.wem",	"VICMARCH.wem", "PACMAN.wem"};
 
 static const char *WEM_SFX[] = {
-	"DSHITWAL.wem", // HITWALLSND
-	"DSSELECT.wem", // SELECTWPNSND
-	"DSSELECT.wem", // SELECTITEMSND TODO: same?
-	"DSHARTBT.wem", // HEARTBEATSND
-	"DSMVGUN2.wem", // MOVEGUN2SND
-	"DSMVGUN1.wem", // MOVEGUN1SND
-	"DSNOWAY.wem",	// NOWAYSND
-	"DSNAZIHT.wem", // NAZIHITPLAYERSND
-	"DSSCBATK.wem", // SCHABBSTHROWSND
-	"DSPLDETH.wem", // PLAYERDEATHSND,	  // 9
-	"DSDOGDTH.wem", // DOGDEATHSND,	  // 10
-	"",				// TODO: ATKGATLINGSND,	  // 11
-	"DSGETKEY.wem", // GETKEYSND,		  // 12
-	"DSNOITEM.wem", // NOITEMSND,		  // 13
-	"DSWALK1.wem",	// WALK1SND,		  // 14
-	"DSWALK2.wem",	// WALK2SND,		  // 15
-	"",				// TODO: TAKEDAMAGESND,	  // 16
-	"DSGMOVER.wem", // GAMEOVERSND,	  // 17
-	"DSDROPN.wem",	// OPENDOORSND,	  // 18
-	"DSDRCLS.wem",	// CLOSEDOORSND,	  // 19
-	"DSNOTIN.wem",	// DONOTHINGSND,	  // 20
-	"",				// TODO: HALTSND,		  // 21
-	"DSGDDTH2.wem", // DEATHSCREAM2SND,  // 22
-	"DSKNFSWG.wem", // ATKKNIFESND,	  // 23
-	"DSPISTOL.wem", // ATKPISTOLSND,	  // 24
-	"DSGDDTH3.wem", // DEATHSCREAM3SND,  // 25
-	"DSMGUN.wem",	// ATKMACHINEGUNSND, // 26
-	"",				// TODO: HITENEMYSND,	  // 27
-	"DSSHTDOR.wem", // SHOOTDOORSND,	  // 28
-	"DSGDDTH1.wem", // DEATHSCREAM1SND,  // 29
-	"DSMGUNUP.wem", // GETMACHINESND,	  // 30
-	"DSAMMOUP.wem", // GETAMMOSND,		  // 31
-	"",				// TODO: SHOOTSND,		  // 32
-	"DSFOODUP.wem", // HEALTH1SND,		  // 33
-	"DSMEDIUP.wem", // HEALTH2SND,		  // 34
-	"DSBONUS1.wem", // BONUS1SND,		  // 35
-	"DSBONUS2.wem", // BONUS2SND,		  // 36
-	"DSBONUS3.wem", // BONUS3SND,		  // 37
-	"",				// TODO: GETGATLINGSND,	  // 38
-	"DSESCPRS.wem", // ESCPRESSEDSND,	  // 39
-	"DSSWITCH.wem", // LEVELDONESND,	  // 40
-	"",				// TODO: DOGBARKSND,		  // 41
-	"DSENDBN1.wem", // ENDBONUS1SND,	  // 42
-	"DSENDBN2.wem", // ENDBONUS2SND,	  // 43
-	"DSBNS1UP.wem", // BONUS1UPSND,	  // 44
-	"DSBONUS4.wem", // BONUS4SND,		  // 45
-	"DSPSHWAL.wem", // PUSHWALLSND,	  // 46
-	"DSNOBNS.wem",	// NOBONUSSND,		  // 47
-	"DSPRC100.wem", // PERCENT100SND,	  // 48
-	"",				// TODO: BOSSACTIVESND,	  // 49
-	"",				// TODO: MUTTISND,		  // 50
-	"",				// TODO: SCHUTZADSND,	  // 51
-	"",				// TODO: AHHHGSND,		  // 52
-	"",				// TODO: DIESND,			  // 53
-	"",				// TODO: EVASND,			  // 54
-	"",				// TODO: GUTENTAGSND,	  // 55
-	"",				// TODO: LEBENSND,		  // 56
-	"",				// TODO: SCHEISTSND,		  // 57
-	"DSGRDFIR.wem", // NAZIFIRESND,	  // 58
-	"DSBOSSFR.wem", // BOSSFIRESND,	  // 59
-	"DSSSFIRE.wem", // SSFIRESND,		  // 60
-	"DSSLURPE.wem", // SLURPIESND,		  // 61
-	"",				// TODO: TOT_HUNDSND,	  // 62
-	"",				// TODO: MEINGOTTSND,	  // 63
-	"",				// TODO: SCHABBSHASND,	  // 64
-	"",				// TODO: HITLERHASND,	  // 65
-	"",				// TODO: SPIONSND,		  // 66
-	"",				// TODO: NEINSOVASSND,	  // 67
-	"DSDOGATK.wem", // DOGATTACKSND,	  // 68
-	"",				// TODO: FLAMETHROWERSND,  // 69
-	"DSMCHSTP.wem", // MECHSTEPSND,	  // 70
-	"DSGOOB.wem",	// GOOBSSND,		  // 71
-	"DSYEAH.wem",	// YEAHSND,		  // 72
-	"DSGDDTH4.wem", // DEATHSCREAM4SND, // 73
-	"DSGDDTH5.wem", // DEATHSCREAM5SND, // 74
-	"DSGDDTH6.wem", // DEATHSCREAM6SND, // 75
-	"DSGDDTH7.wem", // DEATHSCREAM7SND, // 76
-	"DSGDDTH8.wem", // DEATHSCREAM8SND, // 77
-	"",				// TODO: DEATHSCREAM9SND, // 78
-	"",				// TODO: DONNERSND,		 // 79
-	"",				// TODO: EINESND,		 // 80
-	"",				// TODO: ERLAUBENSND,	 // 81
-	"",				// TODO: KEINSND,		 // 82
-	"",				// TODO: MEINSND,		 // 83
-	"",				// TODO: ROSESND,		 // 84
-	"DSRLAUNC.wem", // MISSILEFIRESND,	 // 85
-	"",				// TODO: MISSILEHITSND,	 // 86
+	"DSHITWAL.wem",	 // HITWALLSND
+	"DSSLCTWN.wem",	 // SELECTWPNSND
+	"DSSLCTIT.wem",	 // SELECTITEMSND
+	"DSHARTBT.wem",	 // HEARTBEATSND
+	"DSMVGUN2.wem",	 // MOVEGUN2SND
+	"DSMVGUN1.wem",	 // MOVEGUN1SND
+	"DSNOWAY.wem",	 // NOWAYSND
+	"DSNAZIHT.wem",	 // NAZIHITPLAYERSND
+	"DSSCBATK.wem",	 // SCHABBSTHROWSND
+	"DSPLDETH.wem",	 // PLAYERDEATHSND,	  // 9
+	"DSDOGDTH.wem",	 // DOGDEATHSND,	  // 10
+	"DSCGUN.wem",	 // ATKGATLINGSND,	  // 11
+	"DSGETKEY.wem",	 // GETKEYSND,		  // 12
+	"DSNOITEM.wem",	 // NOITEMSND,		  // 13
+	"DSWALK1.wem",	 // WALK1SND,		  // 14
+	"DSWALK2.wem",	 // WALK2SND,		  // 15
+	"DSPLPAIN.wem",	 // TAKEDAMAGESND,	  // 16
+	"DSGMOVER.wem",	 // GAMEOVERSND,	  // 17
+	"DSDROPN.wem",	 // OPENDOORSND,	  // 18
+	"DSDRCLS.wem",	 // CLOSEDOORSND,	  // 19
+	"DSNOTIN.wem",	 // DONOTHINGSND,	  // 20
+	"DSGRDSIT.wem",	 // HALTSND,		  // 21
+	"DSGDDTH2.wem",	 // DEATHSCREAM2SND,  // 22
+	"DSKNFSWG.wem",	 // ATKKNIFESND,	  // 23
+	"DSPISTOL.wem",	 // ATKPISTOLSND,	  // 24
+	"DSGDDTH3.wem",	 // DEATHSCREAM3SND,  // 25
+	"DSMGUN.wem",	 // ATKMACHINEGUNSND, // 26
+	"DSNAZIPAI.wem", // HITENEMYSND,	  // 27
+	"DSSHTDOR.wem",	 // SHOOTDOORSND,	  // 28
+	"DSGDDTH1.wem",	 // DEATHSCREAM1SND,  // 29
+	"DSMGUNUP.wem",	 // GETMACHINESND,	  // 30
+	"DSAMMOUP.wem",	 // GETAMMOSND,		  // 31
+	"DSSELECT.wem",	 // SHOOTSND,		  // 32
+	"DSFOODUP.wem",	 // HEALTH1SND,		  // 33
+	"DSMEDIUP.wem",	 // HEALTH2SND,		  // 34
+	"DSBONUS1.wem",	 // BONUS1SND,		  // 35
+	"DSBONUS2.wem",	 // BONUS2SND,		  // 36
+	"DSBONUS3.wem",	 // BONUS3SND,		  // 37
+	"DSCGUNUP.wem",	 // GETGATLINGSND,	  // 38
+	"DSESCPRS.wem",	 // ESCPRESSEDSND,	  // 39
+	"DSSWITCH.wem",	 // LEVELDONESND,	  // 40
+	"DSDOGSIT.wem",	 // DOGBARKSND,		  // 41
+	"DSENDBN1.wem",	 // ENDBONUS1SND,	  // 42
+	"DSENDBN2.wem",	 // ENDBONUS2SND,	  // 43
+	"DSBNS1UP.wem",	 // BONUS1UPSND,	  // 44
+	"DSBONUS4.wem",	 // BONUS4SND,		  // 45
+	"DSPSHWAL.wem",	 // PUSHWALLSND,	  // 46
+	"DSNOBNS.wem",	 // NOBONUSSND,		  // 47
+	"DSPRC100.wem",	 // PERCENT100SND,	  // 48
+	"DSBOSSIT.wem",	 // BOSSACTIVESND,	  // 49
+	"DSBOSSI2.wem",	 // MUTTISND,		  // 50
+	"DSSSSIT.wem",	 // SCHUTZADSND,	  // 51
+	"DSMUTDTH.wem",	 // AHHHGSND,		  // 52
+	"DSHITSHI.wem",	 // DIESND,			  // 53
+	"DSHITDTH.wem",	 // EVASND,			  // 54
+	"DSHANSIT.wem",	 // GUTENTAGSND,	  // 55
+	"DSSSDTH.wem",	 // LEBENSND,		  // 56
+	"DSHANDTH.wem",	 // SCHEISTSND,		  // 57
+	"DSGRDFIR.wem",	 // NAZIFIRESND,	  // 58
+	"DSBOSSFR.wem",	 // BOSSFIRESND,	  // 59
+	"DSSSFIRE.wem",	 // SSFIRESND,		  // 60
+	"DSSLURPE.wem",	 // SLURPIESND,		  // 61
+	"DSFAKSIT.wem",	 // TOT_HUNDSND,	  // 62
+	"DSSCBDTH.wem",	 // MEINGOTTSND,	  // 63
+	"DSSCBSIT.wem",	 // SCHABBSHASND,	  // 64
+	"DSHITSIT.wem",	 // HITLERHASND,	  // 65
+	"DSOFFSIT.wem",	 // SPIONSND,		  // 66
+	"DSOFFDTH.wem",	 // NEINSOVASSND,	  // 67
+	"DSDOGATK.wem",	 // DOGATTACKSND,	  // 68
+	"DSFAKFIR.wem",	 // FLAMETHROWERSND,  // 69
+	"DSMCHSTP.wem",	 // MECHSTEPSND,	  // 70
+	"DSGOOB.wem",	 // GOOBSSND,		  // 71
+	"DSYEAH.wem",	 // YEAHSND,		  // 72
+	"DSGDDTH4.wem",	 // DEATHSCREAM4SND, // 73
+	"DSGDDTH5.wem",	 // DEATHSCREAM5SND, // 74
+	"DSGDDTH6.wem",	 // DEATHSCREAM6SND, // 75
+	"DSGDDTH7.wem",	 // DEATHSCREAM7SND, // 76
+	"DSGDDTH8.wem",	 // DEATHSCREAM8SND, // 77
+	"DSFAKDTH.wem",	 // DEATHSCREAM9SND, (actually fake hitler death) // 78
+	"DSOTODTH.wem",	 // DONNERSND,		 // 79
+	"DSOTOSIT.wem",	 // EINESND,		 // 80
+	"DSFATSIT.wem",	 // ERLAUBENSND,	 // 81
+	"DSGRTSIT.wem",	 // KEINSND,		 // 82
+	"DSGRTDTH.wem",	 // MEINSND,		 // 83
+	"DSFATDTH.wem",	 // ROSESND,		 // 84
+	"DSRLAUNC.wem",	 // MISSILEFIRESND,	 // 85
+	"DSBAREXP.wem",	 // MISSILEHITSND,	 // 86
 };
 
 void CWAudioWolf2LoadAudioT(CWAudio *audio)

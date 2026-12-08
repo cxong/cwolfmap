@@ -30,6 +30,21 @@ static char itoc(int i)
 	{
 		return (char)('A' + i);
 	}
+	i -= 26;
+	if (i < 15)
+	{
+		return (char)('!' + i);
+	}
+	i -= 15;
+	if (i < 7)
+	{
+		return (char)(':' + i);
+	}
+	i -= 7;
+	if (i < 6)
+	{
+		return (char)('[' + i);
+	}
 	return '?';
 }
 static int ctoi(const int c)
@@ -48,6 +63,21 @@ static int ctoi(const int c)
 	if (c >= 'A' && c <= 'Z')
 	{
 		return c - 'A' + d;
+	}
+	d += 26;
+	if (c >= '!' && c <= '/')
+	{
+		return c - '!' + d;
+	}
+	d += 15;
+	if (c >= ':' && c <= '@')
+	{
+		return c - ':' + d;
+	}
+	d += 7;
+	if (c >= '[' && c <= '`')
+	{
+		return c - '[' + d;
 	}
 	return -1;
 }
