@@ -650,7 +650,7 @@ int CWGetAudioSampleRate(const CWolfMap *map)
 	case CWMAPTYPE_N3D:
 		return 11025;
 	case CWMAPTYPE_STO:
-		return 44100;
+		return 44100;	// can be variable
 	default:
 		return 7042;
 	}

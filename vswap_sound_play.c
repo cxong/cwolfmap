@@ -113,7 +113,8 @@ int main(int argc, char *argv[])
 	{
 		const char *data;
 		size_t len;
-		err = CWVSwapGetSound(&map.vswap, i, &data, &len);
+		int sampleRate = CWGetAudioSampleRate(&map);
+		err = CWVSwapGetSound(&map.vswap, i, &data, &len, &sampleRate);
 		if (err != 0)
 		{
 			continue;
@@ -138,8 +139,8 @@ int main(int argc, char *argv[])
 			SDL_AudioCVT cvt;
 			SDL_BuildAudioCVT(
 				&cvt, CWGetAudioFmt(&map), CWGetAudioChannels(&map),
-				CWGetAudioSampleRate(&map), AUDIO_FMT,
-				AUDIO_CHANNELS, SAMPLE_RATE);
+				sampleRate, AUDIO_FMT, AUDIO_CHANNELS,
+				SAMPLE_RATE);
 			cvt.len = (int)len;
 			cvt.buf = (Uint8 *)SDL_malloc(cvt.len * cvt.len_mult);
 			memcpy(cvt.buf, data, len);

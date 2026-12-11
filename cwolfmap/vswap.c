@@ -69,6 +69,7 @@ void CWVSwapFree(CWVSwap *vswap)
 	}
 	free(vswap->raws);
 	free(vswap->lens);
+	free(vswap->sampleRates);
 	vswap->nSounds = 0;
 	memset(vswap, 0, sizeof *vswap);
 }
@@ -78,12 +79,14 @@ int CWVSwapGetNumSounds(const CWVSwap *vswap)
 	return vswap->head.chunkCount - vswap->head.firstSound;
 }
 int CWVSwapGetSound(
-	const CWVSwap *vswap, const int i, const char **data, size_t *len)
+	const CWVSwap *vswap, const int i, const char **data, size_t *len,
+	int *sampleRate)
 {
 	if (vswap->raws)
 	{
 		*data = vswap->raws[i];
 		*len = vswap->lens[i];
+		*sampleRate = vswap->sampleRates[i];
 	}
 	else
 	{

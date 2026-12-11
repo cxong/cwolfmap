@@ -28,6 +28,7 @@ typedef struct
 	CWVSwapSound *sounds;
 	char **raws;
 	size_t *lens;
+	int *sampleRates;
 	int nSounds;
 } CWVSwap;
 
@@ -35,4 +36,5 @@ int CWVSwapLoad(CWVSwap *vswap, const unsigned char *data, const long fsize);
 void CWVSwapFree(CWVSwap *vswap);
 
 int CWVSwapGetSound(
-	const CWVSwap *vswap, const int i, const char **data, size_t *len);
+	const CWVSwap *vswap, const int i, const char **data, size_t *len,
+	int *sampleRate);

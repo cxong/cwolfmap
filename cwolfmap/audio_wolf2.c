@@ -131,7 +131,8 @@ typedef struct
 {
 	bool (*readFilenameFunc)(const char *, void *);
 	int (*recvDataFunc)(
-		char *, const int, void *); // Return 1 to skip on first read
+		char *, const int, const int,
+		void *); // Return 1 to skip on first read
 	void *data;
 } WEMCallbackData;
 static int Wolf2GetAudio(const char *path, WEMCallbackData *callbackData);
@@ -141,6 +142,7 @@ typedef struct
 	int idx;
 	char *datas[LASTSOUND];
 	int lens[LASTSOUND];
+	int sampleRates[LASTSOUND];
 } WEMSFXCallbackData;
 
 static bool ReadSFXFilename(const char *filename, void *data)
@@ -173,11 +175,13 @@ static bool ReadSFXFilename(const char *filename, void *data)
 	}
 	return true;
 }
-static int RecvSFXData(char *sfxData, const int len, void *data)
+static int RecvSFXData(
+	char *sfxData, const int len, const int sampleRate, void *data)
 {
 	WEMSFXCallbackData *sData = data;
 	sData->datas[sData->idx] = sfxData;
 	sData->lens[sData->idx] = len;
+	sData->sampleRates[sData->idx] = sampleRate;
 	return 0;
 }
 
@@ -196,6 +200,7 @@ void CWAudioWolf2VswapLoad(CWVSwap *vswap, const char *path)
 	vswap->sounds = calloc(vswap->nSounds, sizeof(CWVSwapSound));
 	vswap->raws = calloc(vswap->nSounds, sizeof(char *));
 	vswap->lens = calloc(vswap->nSounds, sizeof(size_t));
+	vswap->sampleRates = calloc(vswap->nSounds, sizeof(int));
 	for (int i = 0; i < vswap->nSounds; i++)
 	{
 		vswap->lens[i] = sData.lens[i];
@@ -203,6 +208,7 @@ void CWAudioWolf2VswapLoad(CWVSwap *vswap, const char *path)
 		{
 			vswap->raws[i] = sData.datas[i];
 		}
+		vswap->sampleRates[i] = sData.sampleRates[i];
 	}
 }
 
@@ -319,11 +325,13 @@ static bool ReadMusicFilename(const char *filename, void *data)
 	WEMMusicCallbackData *mData = data;
 	return strcmp(filename, mData->target) == 0;
 }
-static int RecvMusicData(char *musicData, const int len, void *data)
+static int RecvMusicData(
+	char *musicData, const int len, const int sampleRate, void *data)
 {
 	WEMMusicCallbackData *mData = data;
 	*mData->data = musicData;
 	*mData->len = len;
+	(void)sampleRate;
 	return 1;
 }
 
@@ -487,6 +495,7 @@ static int wemCallback(const WWiseSound *ws, void *data)
 			err = -1;
 			goto bail;
 		}
+
 		// Apply basic bass boost
 		int vprevs[4];
 		memset(vprevs, 0, sizeof vprevs);
@@ -507,6 +516,7 @@ static int wemCallback(const WWiseSound *ws, void *data)
 				v = -32768;
 			samples[i] = (short)v;
 		}
+
 		// Convert audio format to match - just double the channels
 		const int converted_len = sample_count * 2 * sizeof(short);
 		short *converted = malloc(converted_len);
@@ -516,8 +526,8 @@ static int wemCallback(const WWiseSound *ws, void *data)
 		}
 		free(samples);
 
-		err =
-			wData->recvDataFunc((char *)converted, converted_len, wData->data);
+		err = wData->recvDataFunc(
+			(char *)converted, converted_len, sample_rate, wData->data);
 	}
 
 bail:
