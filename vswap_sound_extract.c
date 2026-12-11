@@ -29,13 +29,12 @@ static int extract_sound(const CWolfMap *map, const int i)
 {
 	const char *data;
 	size_t len;
+	int sampleRate = CWGetAudioSampleRate(map);
 	FILE *f = NULL;
 	SDL_AudioCVT cvt;
+	int err = CWVSwapGetSound(&map->vswap, i, &data, &len, &sampleRate);
 	SDL_BuildAudioCVT(
-		&cvt, AUDIO_U8, 1, CWGetAudioSampleRate(map), AUDIO_FMT,
-		AUDIO_CHANNELS, SAMPLE_RATE);
-
-	int err = CWVSwapGetSound(&map->vswap, i, &data, &len);
+		&cvt, AUDIO_U8, 1, sampleRate, AUDIO_FMT, AUDIO_CHANNELS, SAMPLE_RATE);
 	if (err != 0)
 	{
 		// Ignore
