@@ -94,7 +94,7 @@
 #endif
 
 #if defined(_MSC_VER)
-#define HASHMAP_WEAK __inline
+#define HASHMAP_WEAK static __inline
 #elif defined(__MINGW32__) || defined(__MINGW64__)
 #define HASHMAP_WEAK static HASHMAP_ATTRIBUTE(used)
 #elif defined(__clang__) || defined(__GNUC__) || defined(__TINYC__)
