@@ -593,6 +593,22 @@ const char *CWGetDescription(CWolfMap *map, const int spearMission)
 			   "the dead. It's so far removed from reality that it would "
 			   "seem silly if it wasn't so sick. But what if it were "
 			   "true?";
+	case CWMAPTYPE_STO:
+		return "Murderer... Spy...Saboteur...Assassin...only some of the ways "
+			   "to describe the Fiend William Joseph Blazkowicz - the Most "
+			   "Wanted Man in the World. A Captain of the vanquished U.S. "
+			   "Army Rangers, Blazkowicz was rendered vollig untauglich zum "
+			   "Dienst during a failed assault on a Regime compound. "
+			   "Blazkowicz awoke from his coma fourteen years later "
+			   "as \"Terror - Billy\" - a mindless killer! - and launched a "
+			   "six month reign of "
+			   "violence across Europe. After brutally assassinating the "
+			   "esteemed Minister of Advanced Research, Wilhelm Strasse, "
+			   "Blazkowicz vanished. Some think him dead, others that he went "
+			   "underground and lurks in the American Territories of the "
+			   "Regime. Now it is up to you, Elite Hans, to hunt down "
+			   "Terror-Billy and make him face the justice he has so cruelly "
+			   "denied his innocent victims.";
 	default:
 		break;
 	}
@@ -650,7 +666,7 @@ int CWGetAudioSampleRate(const CWolfMap *map)
 	case CWMAPTYPE_N3D:
 		return 11025;
 	case CWMAPTYPE_STO:
-		return 44100;	// can be variable
+		return 44100; // can be variable
 	default:
 		return 7042;
 	}
