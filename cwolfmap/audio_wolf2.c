@@ -509,7 +509,7 @@ static int wemCallback(const WWiseSound *ws, void *data)
 			}
 			const int vavg = (vsum + samples[i]) / 4;
 			vprevs[3] = samples[i];
-			int v = (int)((samples[i] + vavg * 4.0f) * 3.0f);
+			int v = (int)(samples[i] + vavg * 4.0f);
 			if (v > 32767)
 				v = 32767;
 			else if (v < -32768)
